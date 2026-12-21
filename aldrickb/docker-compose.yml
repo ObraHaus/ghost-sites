@@ -9,7 +9,8 @@ services:
     environment:
       # see https://ghost.org/docs/config/#configuration-options
       database__client: mysql
-      database__connection__host: db
+      database__connection__host: host.docker.internal
+      database__connection__port: "13306"
       database__connection__user: root
       database__connection__password: ${MYSQL_ROOT_PASSWORD}
       database__connection__database: ghost
@@ -25,10 +26,14 @@ services:
       mail__from: noreply@updates.aldrickb.com
     volumes:
       - ghost:/var/lib/ghost/content
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
 
   db:
     image: mysql:8.0
     restart: always
+    ports:
+      - "127.0.0.1:13306:3306"
     environment:
       MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
     volumes:
