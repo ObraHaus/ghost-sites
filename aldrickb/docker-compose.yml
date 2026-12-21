@@ -28,6 +28,8 @@ services:
       - ghost:/var/lib/ghost/content
     extra_hosts:
       - "host.docker.internal:10.10.10.122"
+    ports:
+      - "10.10.10.122:2368:2368"
 
   db:
     image: mysql:8.0
